@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Head from 'next/head';
+import { GameController } from '@/components/Game/GameController';
 import { Header } from '@/components/Common/Header';
 import { Footer } from '@/components/Common/Footer';
 import { BuildPanel } from '@/components/BuildPanel';
@@ -165,30 +166,46 @@ const IntroScreen: React.FC = () => {
 };
 
 export default function Home() {
+  const [useKidMode, setUseKidMode] = useState(true);
   const { currentStage } = useGameState();
 
   return (
     <>
       <Head>
-        <title>Frankenstein AI - Build-A-Bot Workshop</title>
-        <meta name="description" content="An educational game teaching AI literacy to Years 7-10" />
+        <title>Robot Friend Academy - AI Learning Game for Kids</title>
+        <meta name="description" content="A fun game where kids learn about AI by building robot friends!" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="min-h-screen bg-background flex flex-col">
-        <Header />
-        
-        <main className="flex-1 pt-20">
-          <AnimatePresence mode="wait">
-            {currentStage === 'intro' && <IntroScreen key="intro" />}
-            {currentStage === 'build' && <BuildPanel key="build" />}
-            {currentStage === 'test' && <Sandbox key="test" />}
-            {currentStage === 'explain' && <ExplainPanel key="explain" />}
-          </AnimatePresence>
-        </main>
+      {useKidMode ? (
+        <GameController />
+      ) : (
+        <div className="min-h-screen bg-background flex flex-col">
+          <Header />
+          
+          <main className="flex-1 pt-20">
+            <AnimatePresence mode="wait">
+              {currentStage === 'intro' && <IntroScreen key="intro" />}
+              {currentStage === 'build' && <BuildPanel key="build" />}
+              {currentStage === 'test' && <Sandbox key="test" />}
+              {currentStage === 'explain' && <ExplainPanel key="explain" />}
+            </AnimatePresence>
+          </main>
 
-        <Footer />
+          <Footer />
+        </div>
+      )}
+
+      {/* Mode Toggle - hidden for now, teachers can access advanced mode */}
+      <div className="fixed bottom-4 right-4 z-50">
+        <button
+          onClick={() => setUseKidMode(!useKidMode)}
+          className="bg-gray-800 text-white px-3 py-2 rounded-lg text-xs opacity-20 hover:opacity-100 transition-opacity"
+          title="Switch between kid-friendly and advanced mode"
+        >
+          {useKidMode ? 'Advanced' : 'Kid Mode'}
+        </button>
       </div>
     </>
   );

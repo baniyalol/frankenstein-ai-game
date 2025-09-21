@@ -90,7 +90,7 @@ export function generateConfusionMatrix(result: SimulationResult): ConfusionData
  * Generate performance metrics visualization
  */
 export function generatePerformanceChart(result: SimulationResult): ExplanationVisual {
-  const metrics = {
+  const metrics: Record<string, number> = {
     'Overall Accuracy': result.overallAccuracy * 100,
     'Confidence': result.predictions.reduce((sum, p) => sum + p.confidence, 0) / result.predictions.length * 100,
     'Error Rate': (1 - result.overallAccuracy) * 100,

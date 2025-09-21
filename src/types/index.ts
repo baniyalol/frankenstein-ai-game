@@ -42,9 +42,10 @@ export interface Mission {
 
 export interface TestCase {
   id: string;
-  input: string | { text?: string; image?: string };
+  input: string | { text?: string; image?: string; description?: string };
   expectedOutput: string;
   alternatives?: string[];
+  explanation?: string;
 }
 
 export interface PredictionResult {
