@@ -71,3 +71,4 @@ export const WhyFailCard: React.FC<WhyFailCardProps> = ({
   );
 };
 
+

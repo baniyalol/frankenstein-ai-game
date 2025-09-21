@@ -69,9 +69,9 @@ export const KID_TERMS = {
     description: "What your robot can notice about things",
     icon: "👀",
     options: [
-      { id: 'colors', name: 'Color Vision', emoji: '🌈', description: 'Can see different colors' },
-      { id: 'shapes', name: 'Shape Detector', emoji: '🔺', description: 'Can see circles, squares, etc.' },
-      { id: 'size', name: 'Size Sensor', emoji: '📏', description: 'Can tell if things are big or small' },
+      { id: 'color', name: 'Color Vision', emoji: '🌈', description: 'Can see different colors' },
+      { id: 'age', name: 'Age Detector', emoji: '👶', description: 'Can tell if things are young or old' },
+      { id: 'context', name: 'Context Spotter', emoji: '🔍', description: 'Can understand what\'s happening around things' },
       { id: 'background', name: 'Background Spotter', emoji: '🖼️', description: 'Can see what\'s behind things' },
     ],
   },

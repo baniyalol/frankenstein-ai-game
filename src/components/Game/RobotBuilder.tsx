@@ -268,6 +268,16 @@ export const RobotBuilder: React.FC<RobotBuilderProps> = ({ character, onReadyTo
         <p className="text-lg text-gray-600">
           Pick the superpowers you want your robot to have!
         </p>
+        <div className="bg-blue-50 rounded-lg p-3 mt-4">
+          <p className="text-sm text-blue-800">
+            <strong>Selected senses:</strong> {botConfig.selectedFeatures.length} 
+            {botConfig.selectedFeatures.length > 0 && (
+              <span className="ml-2">
+                ({botConfig.selectedFeatures.map(f => f.name || f.id).join(', ')})
+              </span>
+            )}
+          </p>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">

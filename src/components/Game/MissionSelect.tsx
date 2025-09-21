@@ -20,12 +20,20 @@ export const MissionSelect: React.FC<MissionSelectProps> = ({ character, onSelec
       unlocked: true,
     },
     {
-      id: 'emoji-detector', 
+      id: 'emotion-detector', 
       ...FUN_CHALLENGES.emoji_expert,
       difficulty: '⭐⭐',
       description: 'Teach your robot to understand how people feel from emojis!',
       preview: '😊 → 🤖 → "Happy!"',
       unlocked: true,
+    },
+    {
+      id: 'school-helper',
+      ...FUN_CHALLENGES.homework_helper,
+      difficulty: '⭐⭐',
+      description: 'Build a robot that helps students with their homework!',
+      preview: '📚 → 🤖 → "The answer is..."',
+      unlocked: false,
     },
     {
       id: 'weather-predictor',

@@ -57,3 +57,4 @@ Feel free to open a discussion or reach out to the maintainers.
 
 Thank you for helping make AI education accessible to all students!
 
+

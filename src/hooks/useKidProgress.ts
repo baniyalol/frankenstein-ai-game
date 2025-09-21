@@ -94,13 +94,16 @@ export const useKidProgress = () => {
 
   const getUnlockedMissions = () => {
     // Simple progression: need to complete previous missions
-    const allMissions = ['cat-classifier', 'emoji-detector', 'weather-predictor', 'book-recommender'];
+    const allMissions = ['cat-classifier', 'emotion-detector', 'school-helper', 'weather-predictor', 'book-recommender'];
     const unlocked = ['cat-classifier']; // First mission always unlocked
     
     if (progress.completedMissions.includes('cat-classifier')) {
-      unlocked.push('emoji-detector');
+      unlocked.push('emotion-detector');
     }
-    if (progress.completedMissions.includes('emoji-detector')) {
+    if (progress.completedMissions.includes('emotion-detector')) {
+      unlocked.push('school-helper');
+    }
+    if (progress.completedMissions.includes('school-helper')) {
       unlocked.push('weather-predictor');
     }
     if (progress.completedMissions.includes('weather-predictor')) {

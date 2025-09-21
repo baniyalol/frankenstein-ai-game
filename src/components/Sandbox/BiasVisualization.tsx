@@ -72,3 +72,4 @@ export const BiasVisualization: React.FC<BiasVisualizationProps> = ({
     </motion.div>
   );
 };
+

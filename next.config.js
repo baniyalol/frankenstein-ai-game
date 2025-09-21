@@ -11,3 +11,4 @@ const nextConfig = {
   output: 'standalone',
 }
 
+

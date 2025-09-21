@@ -32,15 +32,31 @@ export const GameController: React.FC = () => {
     
     // Find the actual mission data
     const missionData = missionsData.missions.find((m: any) => m.id === mission.id);
-    if (missionData && botConfig.dataset) {
-      // Run simulation after a short delay for effect
-      setTimeout(() => {
+    
+    if (!missionData) {
+      console.error('Mission data not found for:', mission.id);
+      setGameStage('mission'); // Go back to mission select
+      return;
+    }
+    
+    if (!botConfig.dataset) {
+      console.error('No dataset selected');
+      setGameStage('build'); // Go back to build
+      return;
+    }
+
+    // Run simulation after a short delay for effect
+    setTimeout(() => {
+      try {
         const result = runSimulation(botConfig, missionData as any);
         setGameResults(result);
         addSimulationResult(result);
         setGameStage('results');
-      }, 3000);
-    }
+      } catch (error) {
+        console.error('Simulation failed:', error);
+        setGameStage('mission'); // Go back to mission select on error
+      }
+    }, 3000);
   };
 
   const handleTryAgain = () => {
@@ -67,6 +83,22 @@ export const GameController: React.FC = () => {
       }
     }
   };
+
+  // Safety check - if we're in an invalid state, reset to character select
+  if (gameStage === 'build' && !selectedCharacter) {
+    setGameStage('character');
+    return null;
+  }
+  
+  if (gameStage === 'mission' && !selectedCharacter) {
+    setGameStage('character');
+    return null;
+  }
+  
+  if ((gameStage === 'play' || gameStage === 'results') && (!selectedCharacter || !selectedMission)) {
+    setGameStage('character');
+    return null;
+  }
 
   return (
     <div className="min-h-screen">
@@ -106,9 +138,17 @@ export const GameController: React.FC = () => {
                 />
               ))}
             </div>
-            <p className="text-xl text-white/90">
+            <p className="text-xl text-white/90 mb-4">
               Looking at the {selectedMission.name.toLowerCase()}...
             </p>
+            
+            {/* Emergency back button */}
+            <button
+              onClick={() => setGameStage('mission')}
+              className="bg-red-500 text-white px-4 py-2 rounded-lg text-sm opacity-50 hover:opacity-100"
+            >
+              ← Go Back (if stuck)
+            </button>
           </div>
         </div>
       )}
