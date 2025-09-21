@@ -116,27 +116,45 @@ export const BuildPanel: React.FC = () => {
               </span>
               Safety Features (Optional)
             </h3>
-            <div className="flex items-center justify-between">
-              <div>
-                <h4 className="font-medium text-gray-900">Human Review Mode</h4>
-                <p className="text-sm text-gray-600 mt-1">
-                  Adds safety checks and explainability features to catch errors
+            <div className="flex flex-col space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex-1 mr-4">
+                  <h4 className="font-medium text-gray-900 flex items-center">
+                    🛡️ Human Review Mode
+                  </h4>
+                  <p className="text-sm text-gray-600 mt-1">
+                    Simulates having humans check your AI's work - like having a teacher review before publishing!
+                  </p>
+                </div>
+                <button
+                  onClick={toggleSafety}
+                  className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
+                    botConfig.safetyToggle ? 'bg-primary' : 'bg-gray-300'
+                  }`}
+                  aria-pressed={botConfig.safetyToggle}
+                  aria-label="Toggle safety features"
+                >
+                  <motion.span
+                    className="inline-block h-6 w-6 transform rounded-full bg-white shadow-lg"
+                    animate={{ x: botConfig.safetyToggle ? 26 : 2 }}
+                    transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                  />
+                </button>
+              </div>
+              
+              {/* Explanation of what it does */}
+              <div className="bg-gray-50 rounded-lg p-4">
+                <h5 className="text-sm font-medium text-gray-800 mb-2">What does this do?</h5>
+                <ul className="text-xs text-gray-600 space-y-1">
+                  <li>• <strong>Catches errors:</strong> Finds some mistakes before they reach users</li>
+                  <li>• <strong>Reduces bias:</strong> Helps spot unfair predictions</li>
+                  <li>• <strong>Improves accuracy:</strong> Adds a "second opinion" to uncertain predictions</li>
+                  <li>• <strong>Real-world AI:</strong> Shows why companies use human oversight</li>
+                </ul>
+                <p className="text-xs text-primary mt-2 font-medium">
+                  💡 In real AI systems, humans often review AI decisions for important tasks like medical diagnosis or loan approval!
                 </p>
               </div>
-              <button
-                onClick={toggleSafety}
-                className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
-                  botConfig.safetyToggle ? 'bg-primary' : 'bg-gray-300'
-                }`}
-                aria-pressed={botConfig.safetyToggle}
-                aria-label="Toggle safety features"
-              >
-                <motion.span
-                  className="inline-block h-6 w-6 transform rounded-full bg-white shadow-lg"
-                  animate={{ x: botConfig.safetyToggle ? 26 : 2 }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-                />
-              </button>
             </div>
           </section>
 
@@ -182,3 +200,4 @@ export const BuildPanel: React.FC = () => {
     </div>
   );
 };
+

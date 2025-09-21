@@ -100,3 +100,4 @@ describe('FeatureToggle', () => {
     expect(button).toHaveAttribute('aria-label', `Toggle ${mockFeature.name} feature`);
   });
 });
+

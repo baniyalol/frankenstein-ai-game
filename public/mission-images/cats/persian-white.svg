@@ -1,0 +1,34 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="200" fill="#F3F4F6"/>
+<!-- Persian Cat Illustration -->
+<!-- Body -->
+<ellipse cx="100" cy="130" rx="45" ry="35" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+<!-- Head -->
+<circle cx="100" cy="80" r="30" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+<!-- Ears -->
+<polygon points="80,60 90,40 105,55" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<polygon points="120,60 95,55 110,40" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<!-- Inner ears -->
+<polygon points="85,55 88,45 95,52" fill="#FFB3BA"/>
+<polygon points="105,52 112,45 115,55" fill="#FFB3BA"/>
+<!-- Eyes -->
+<circle cx="90" cy="75" r="4" fill="#4294FF"/>
+<circle cx="110" cy="75" r="4" fill="#4294FF"/>
+<circle cx="88" cy="73" r="1" fill="#FFFFFF"/>
+<circle cx="108" cy="73" r="1" fill="#FFFFFF"/>
+<!-- Flat nose (Persian characteristic) -->
+<ellipse cx="100" cy="85" rx="3" ry="2" fill="#FF8080"/>
+<!-- Mouth -->
+<path d="M 95 90 Q 100 95 105 90" stroke="#333" stroke-width="1" fill="none"/>
+<!-- Whiskers -->
+<line x1="65" y1="85" x2="80" y2="83" stroke="#333" stroke-width="1"/>
+<line x1="65" y1="90" x2="80" y2="88" stroke="#333" stroke-width="1"/>
+<line x1="120" y1="83" x2="135" y2="85" stroke="#333" stroke-width="1"/>
+<line x1="120" y1="88" x2="135" y2="90" stroke="#333" stroke-width="1"/>
+<!-- Fluffy fur texture -->
+<circle cx="75" cy="70" r="3" fill="#F9F9F9" opacity="0.7"/>
+<circle cx="125" cy="70" r="3" fill="#F9F9F9" opacity="0.7"/>
+<circle cx="80" cy="100" r="4" fill="#F9F9F9" opacity="0.7"/>
+<circle cx="120" cy="100" r="4" fill="#F9F9F9" opacity="0.7"/>
+<text x="100" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#666">Persian Cat</text>
+</svg>

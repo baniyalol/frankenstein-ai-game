@@ -10,3 +10,4 @@ const nextConfig = {
   // Enable static exports for easier deployment
   output: 'standalone',
 }
+

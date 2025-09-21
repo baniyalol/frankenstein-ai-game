@@ -342,3 +342,4 @@ Frankenstein AI demonstrates that complex AI concepts can be taught effectively 
 The deterministic simulation approach ensures consistent, safe learning experiences while maintaining the excitement of discovery. Teachers can confidently use this tool knowing that content is appropriate and learning objectives are met.
 
 We believe this approach to AI education—hands-on, visual, and failure-positive—will help create more informed and thoughtful future AI practitioners and users.
+

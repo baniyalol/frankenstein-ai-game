@@ -157,3 +157,4 @@ export const MASCOT_MESSAGES = {
   success: 'Fantastic work! Your bot is learning well!',
   perfect: 'Amazing! You\'ve built a perfect bot!',
 };
+

@@ -1,0 +1,37 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="200" fill="#F3F4F6"/>
+<!-- Black Cat Illustration -->
+<!-- Body -->
+<ellipse cx="100" cy="130" rx="40" ry="35" fill="#2D2D2D" stroke="#E5E7EB" stroke-width="2"/>
+<!-- Head -->
+<circle cx="100" cy="80" r="28" fill="#2D2D2D" stroke="#E5E7EB" stroke-width="2"/>
+<!-- Ears -->
+<polygon points="78,58 88,40 102,55" fill="#2D2D2D" stroke="#E5E7EB" stroke-width="1"/>
+<polygon points="122,58 98,55 112,40" fill="#2D2D2D" stroke="#E5E7EB" stroke-width="1"/>
+<!-- Inner ears -->
+<polygon points="83,53 86,43 93,50" fill="#4A4A4A"/>
+<polygon points="107,50 114,43 117,53" fill="#4A4A4A"/>
+<!-- Eyes (bright yellow) -->
+<circle cx="90" cy="78" r="5" fill="#FFD700"/>
+<circle cx="110" cy="78" r="5" fill="#FFD700"/>
+<ellipse cx="90" cy="78" rx="2" ry="4" fill="#000"/>
+<ellipse cx="110" cy="78" rx="2" ry="4" fill="#000"/>
+<ellipse cx="89" cy="76" rx="1" ry="1" fill="#FFD700"/>
+<ellipse cx="109" cy="76" rx="1" ry="1" fill="#FFD700"/>
+<!-- Nose -->
+<triangle points="100,87 97,90 103,90" fill="#4A4A4A"/>
+<!-- Mouth -->
+<path d="M 95 92 Q 100 95 105 92" stroke="#666" stroke-width="1" fill="none"/>
+<!-- Whiskers -->
+<line x1="68" y1="85" x2="83" y2="83" stroke="#DDD" stroke-width="1"/>
+<line x1="68" y1="90" x2="83" y2="88" stroke="#DDD" stroke-width="1"/>
+<line x1="117" y1="83" x2="132" y2="85" stroke="#DDD" stroke-width="1"/>
+<line x1="117" y1="88" x2="132" y2="90" stroke="#DDD" stroke-width="1"/>
+<!-- Sleek fur texture -->
+<ellipse cx="85" cy="100" rx="3" ry="8" fill="#1A1A1A" opacity="0.5"/>
+<ellipse cx="115" cy="100" rx="3" ry="8" fill="#1A1A1A" opacity="0.5"/>
+<!-- Collar -->
+<rect x="75" y="105" width="50" height="4" fill="#FF4444" rx="2"/>
+<circle cx="125" cy="107" r="2" fill="#FFD700"/>
+<text x="100" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#666">Black Cat</text>
+</svg>

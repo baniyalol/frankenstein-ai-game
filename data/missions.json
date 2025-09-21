@@ -10,27 +10,47 @@
       "testCases": [
         {
           "id": "tc1",
-          "input": { "image": "persian-white.jpg", "text": "Fluffy white cat with flat face" },
+          "input": { 
+            "image": "/mission-images/cats/persian-white.svg", 
+            "text": "Fluffy white cat with flat face",
+            "description": "Look at this fluffy white cat! Notice the flat, pushed-in face and long fur."
+          },
           "expectedOutput": "Persian Cat",
-          "alternatives": ["Ragdoll", "British Shorthair", "Maine Coon"]
+          "alternatives": ["Ragdoll", "British Shorthair", "Maine Coon"],
+          "explanation": "Persian cats are known for their flat faces, long fluffy fur, and calm temperament."
         },
         {
           "id": "tc2",
-          "input": { "image": "siamese-dark.jpg", "text": "Slender cat with dark points" },
+          "input": { 
+            "image": "/mission-images/cats/siamese-dark.svg", 
+            "text": "Slender cat with dark points",
+            "description": "This elegant cat has a cream body with dark ears, face, and paws - called 'points'."
+          },
           "expectedOutput": "Siamese Cat",
-          "alternatives": ["Russian Blue", "Burmese", "Oriental Shorthair"]
+          "alternatives": ["Russian Blue", "Burmese", "Oriental Shorthair"],
+          "explanation": "Siamese cats have distinctive color points and bright blue eyes. They're very vocal and social!"
         },
         {
           "id": "tc3",
-          "input": { "image": "tabby-orange.jpg", "text": "Orange striped cat" },
+          "input": { 
+            "image": "/mission-images/cats/tabby-orange.svg", 
+            "text": "Orange striped cat",
+            "description": "See those beautiful orange stripes? And that 'M' marking on the forehead is classic tabby!"
+          },
           "expectedOutput": "Tabby Cat",
-          "alternatives": ["Bengal", "Abyssinian", "Egyptian Mau"]
+          "alternatives": ["Bengal", "Abyssinian", "Egyptian Mau"],
+          "explanation": "Tabby cats have distinctive stripe patterns and often an 'M' marking on their forehead. Fun fact: most orange tabbies are male!"
         },
         {
           "id": "tc4",
-          "input": { "image": "black-cat.jpg", "text": "Solid black cat with yellow eyes" },
+          "input": { 
+            "image": "/mission-images/cats/black-cat.svg", 
+            "text": "Solid black cat with yellow eyes",
+            "description": "This sleek black cat has bright yellow eyes and a shiny coat. Notice the red collar!"
+          },
           "expectedOutput": "Domestic Shorthair",
-          "alternatives": ["Bombay", "British Shorthair", "American Shorthair"]
+          "alternatives": ["Bombay", "British Shorthair", "American Shorthair"],
+          "explanation": "Many black cats are domestic shorthairs - they're not a specific breed but come in all colors and patterns!"
         }
       ]
     },
@@ -172,3 +192,4 @@
     }
   ]
 }
+

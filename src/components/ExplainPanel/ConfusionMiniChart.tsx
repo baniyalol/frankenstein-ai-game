@@ -120,3 +120,4 @@ export const ConfusionMiniChart: React.FC<ConfusionMiniChartProps> = ({ data }) 
     </div>
   );
 };
+

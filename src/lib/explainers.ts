@@ -202,3 +202,4 @@ export function generateQuickFixes(result: SimulationResult): Array<{
 
   return fixes;
 }
+

@@ -173,3 +173,4 @@ export const useGameState = create<GameStore>((set) => ({
 
   resetGame: () => set(initialState),
 }))
+

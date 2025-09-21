@@ -97,3 +97,4 @@ export interface Lesson {
   assignedMissions: string[];
   duration: number; // minutes
 }
+

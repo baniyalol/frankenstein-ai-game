@@ -70,3 +70,4 @@ export const WhyFailCard: React.FC<WhyFailCardProps> = ({
     </motion.div>
   );
 };
+

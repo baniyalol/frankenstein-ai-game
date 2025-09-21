@@ -145,3 +145,4 @@ export const MissionCard: React.FC<MissionCardProps> = ({
     </motion.div>
   );
 };
+

@@ -1,17 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SimulationResult, PredictionResult, TestCase } from '@/types';
+import { InteractiveFeedback } from './InteractiveFeedback';
 
 interface BotRunVisualizerProps {
   result: SimulationResult;
   testCases: TestCase[];
   onComplete: () => void;
+  dataset?: any;
 }
 
 export const BotRunVisualizer: React.FC<BotRunVisualizerProps> = ({
   result,
   testCases,
   onComplete,
+  dataset,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(-1);
   const [showResults, setShowResults] = useState(false);
@@ -108,56 +111,130 @@ export const BotRunVisualizer: React.FC<BotRunVisualizerProps> = ({
                 animate={{ opacity: 1, x: 0 }}
                 className="glass-effect rounded-xl p-6"
               >
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    {/* Input */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  {/* Image Section */}
+                  {typeof testCase.input === 'object' && testCase.input.image && (
+                    <div className="flex flex-col items-center">
+                      <p className="text-sm text-gray-600 mb-2">What the bot sees:</p>
+                      <div className="relative">
+                        <img 
+                          src={testCase.input.image} 
+                          alt={testCase.input.text || 'Input image'}
+                          className="w-48 h-48 rounded-lg border-2 border-gray-200 object-contain bg-white"
+                        />
+                        {!prediction.isCorrect && (
+                          <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            className="absolute inset-0 bg-red-500/20 rounded-lg flex items-center justify-center"
+                          >
+                            <span className="text-4xl">❌</span>
+                          </motion.div>
+                        )}
+                      </div>
+                      {typeof testCase.input === 'object' && testCase.input.description && (
+                        <p className="text-xs text-gray-500 mt-2 text-center italic">
+                          {testCase.input.description}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Analysis Section */}
+                  <div className="flex flex-col justify-center">
+                    <div className="text-center mb-4">
+                      <p className="text-sm text-gray-600 mb-1">Bot's Answer:</p>
+                      <div className={`text-lg font-bold px-4 py-2 rounded-lg ${
+                        prediction.isCorrect 
+                          ? 'bg-green-100 text-green-800 border-2 border-green-300' 
+                          : 'bg-red-100 text-red-800 border-2 border-red-300'
+                      }`}>
+                        {prediction.prediction}
+                      </div>
+                    </div>
+
+                    {/* Confidence Meter */}
                     <div className="mb-4">
-                      <p className="text-sm text-gray-600 mb-1">Input:</p>
-                      <p className="font-medium text-gray-900">
-                        {typeof testCase.input === 'string' 
-                          ? testCase.input 
-                          : testCase.input.text || testCase.input.image}
-                      </p>
-                    </div>
-
-                    {/* Prediction */}
-                    <div className="flex items-center space-x-4">
-                      <div>
-                        <p className="text-sm text-gray-600 mb-1">Bot's Answer:</p>
-                        <p className="font-medium text-gray-900">
-                          {prediction.prediction}
-                        </p>
-                      </div>
-                      
-                      {/* Confidence */}
-                      <div>
-                        <p className="text-sm text-gray-600 mb-1">Confidence:</p>
-                        <p className={`font-mono font-medium ${getConfidenceColor(prediction.confidence)}`}>
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-sm text-gray-600">Confidence:</span>
+                        <span className={`text-sm font-bold ${getConfidenceColor(prediction.confidence)}`}>
                           {Math.round(prediction.confidence * 100)}%
-                        </p>
+                        </span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-3">
+                        <motion.div
+                          className={`h-3 rounded-full ${
+                            prediction.confidence < 0.3 ? 'bg-red-500' :
+                            prediction.confidence < 0.7 ? 'bg-yellow-500' : 'bg-green-500'
+                          }`}
+                          initial={{ width: '0%' }}
+                          animate={{ width: `${prediction.confidence * 100}%` }}
+                          transition={{ duration: 1, delay: 0.5 }}
+                        />
                       </div>
                     </div>
 
-                    {/* Expected Answer (if wrong) */}
+                    {/* Why it's wrong */}
                     {!prediction.isCorrect && (
-                      <div className="mt-2 text-sm">
-                        <span className="text-gray-600">Expected: </span>
-                        <span className="text-error font-medium">
-                          {testCase.expectedOutput}
-                        </span>
+                      <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+                        <p className="text-sm font-medium text-red-800 mb-1">Why it's wrong:</p>
+                        <p className="text-sm text-red-700">Expected: <strong>{testCase.expectedOutput}</strong></p>
+                        {prediction.errorMode && (
+                          <p className="text-xs text-red-600 mt-1">
+                            Error type: {prediction.errorMode}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Fun fact for correct answers */}
+                    {prediction.isCorrect && typeof testCase.input === 'object' && (testCase as any).explanation && (
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <p className="text-sm font-medium text-green-800 mb-1">✅ Correct!</p>
+                        <p className="text-xs text-green-700">{(testCase as any).explanation}</p>
                       </div>
                     )}
                   </div>
 
-                  {/* Result Emoji */}
-                  <motion.div
-                    initial={{ scale: 0, rotate: -180 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    transition={{ type: 'spring', stiffness: 200 }}
-                    className="text-4xl ml-4"
-                  >
-                    {getResultEmoji(prediction)}
-                  </motion.div>
+                  {/* Result Animation */}
+                  <div className="flex flex-col items-center justify-center">
+                    <motion.div
+                      initial={{ scale: 0, rotate: -180 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      transition={{ type: 'spring', stiffness: 200, delay: 0.3 }}
+                      className="text-6xl mb-2"
+                    >
+                      {getResultEmoji(prediction)}
+                    </motion.div>
+                    <p className="text-lg font-bold text-center">
+                      {prediction.isCorrect ? 'Correct!' : 'Oops!'}
+                    </p>
+                    {prediction.errorMode && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.5 }}
+                        className="mt-2 text-center"
+                      >
+                        <span className="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">
+                          {prediction.errorMode === 'hallucination' && '👻 Hallucination'}
+                          {prediction.errorMode === 'bias' && '⚖️ Bias'}
+                          {prediction.errorMode === 'overfit' && '📊 Overfitting'}
+                          {prediction.errorMode === 'noise' && '🔊 Noise'}
+                          {prediction.errorMode === 'underfit' && '📉 Underfitting'}
+                        </span>
+                      </motion.div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Interactive Feedback */}
+                <div className="mt-6">
+                  <InteractiveFeedback 
+                    prediction={prediction}
+                    isVisible={true}
+                    dataset={dataset}
+                  />
                 </div>
 
                 {/* Error Mode Badge */}
@@ -212,3 +289,4 @@ export const BotRunVisualizer: React.FC<BotRunVisualizerProps> = ({
     </div>
   );
 };
+

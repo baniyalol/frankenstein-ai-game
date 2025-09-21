@@ -1,0 +1,40 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="200" fill="#F3F4F6"/>
+<!-- Tabby Cat Illustration -->
+<!-- Body with stripes -->
+<ellipse cx="100" cy="130" rx="40" ry="35" fill="#FF8C42" stroke="#E5E7EB" stroke-width="2"/>
+<ellipse cx="90" cy="125" rx="8" ry="25" fill="#D2691E" opacity="0.7"/>
+<ellipse cx="110" cy="125" rx="8" ry="25" fill="#D2691E" opacity="0.7"/>
+<ellipse cx="100" cy="135" rx="6" ry="20" fill="#A0522D" opacity="0.7"/>
+<!-- Head with stripes -->
+<circle cx="100" cy="80" r="28" fill="#FF8C42" stroke="#E5E7EB" stroke-width="2"/>
+<ellipse cx="85" cy="75" rx="5" ry="15" fill="#D2691E" opacity="0.7"/>
+<ellipse cx="115" cy="75" rx="5" ry="15" fill="#D2691E" opacity="0.7"/>
+<ellipse cx="100" cy="70" rx="4" ry="12" fill="#A0522D" opacity="0.7"/>
+<!-- Ears -->
+<polygon points="78,58 88,40 102,55" fill="#FF8C42" stroke="#E5E7EB" stroke-width="1"/>
+<polygon points="122,58 98,55 112,40" fill="#FF8C42" stroke="#E5E7EB" stroke-width="1"/>
+<!-- Ear stripes -->
+<line x1="85" y1="50" x2="90" y2="45" stroke="#D2691E" stroke-width="2"/>
+<line x1="110" y1="45" x2="115" y2="50" stroke="#D2691E" stroke-width="2"/>
+<!-- Inner ears -->
+<polygon points="83,53 86,43 93,50" fill="#FFB347"/>
+<polygon points="107,50 114,43 117,53" fill="#FFB347"/>
+<!-- Eyes -->
+<circle cx="90" cy="78" r="4" fill="#32CD32"/>
+<circle cx="110" cy="78" r="4" fill="#32CD32"/>
+<ellipse cx="90" cy="78" rx="1" ry="3" fill="#000"/>
+<ellipse cx="110" cy="78" rx="1" ry="3" fill="#000"/>
+<!-- Nose -->
+<triangle points="100,87 97,90 103,90" fill="#FF6B6B"/>
+<!-- Mouth -->
+<path d="M 95 92 Q 100 95 105 92" stroke="#333" stroke-width="1" fill="none"/>
+<!-- Whiskers -->
+<line x1="68" y1="85" x2="83" y2="83" stroke="#333" stroke-width="1"/>
+<line x1="68" y1="90" x2="83" y2="88" stroke="#333" stroke-width="1"/>
+<line x1="117" y1="83" x2="132" y2="85" stroke="#333" stroke-width="1"/>
+<line x1="117" y1="88" x2="132" y2="90" stroke="#333" stroke-width="1"/>
+<!-- Distinctive M marking on forehead -->
+<path d="M 85 65 L 95 55 L 100 60 L 105 55 L 115 65" stroke="#A0522D" stroke-width="2" fill="none"/>
+<text x="100" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#666">Tabby Cat</text>
+</svg>

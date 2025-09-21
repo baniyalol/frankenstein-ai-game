@@ -58,6 +58,7 @@ export const Sandbox: React.FC = () => {
             result={currentResult}
             testCases={selectedMission.testCases}
             onComplete={handleSimulationComplete}
+            dataset={botConfig.dataset}
           />
         </motion.div>
       </div>
@@ -188,3 +189,4 @@ export const Sandbox: React.FC = () => {
     </div>
   );
 };
+

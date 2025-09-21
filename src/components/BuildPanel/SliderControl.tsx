@@ -103,10 +103,10 @@ export const SliderControl: React.FC<SliderControlProps> = ({
           {/* Thumb */}
           <motion.div
             className="absolute top-1/2 -translate-y-1/2 w-6 h-6 bg-white rounded-full shadow-lg border-2 border-gray-300 pointer-events-none"
-            style={{ left: `${percentage}%` }}
+            style={{ left: `calc(${Math.min(Math.max(percentage, 3), 97)}% - 12px)` }}
             initial={false}
             animate={{ 
-              left: `${percentage}%`,
+              left: `calc(${Math.min(Math.max(percentage, 3), 97)}% - 12px)`,
               scale: isHovered ? 1.2 : 1,
             }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
@@ -124,8 +124,11 @@ export const SliderControl: React.FC<SliderControlProps> = ({
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="absolute -top-10 left-1/2 -translate-x-1/2 px-2 py-1 bg-gray-900 text-white text-sm rounded whitespace-nowrap pointer-events-none"
-            style={{ left: `${percentage}%` }}
+            className="absolute -top-10 px-2 py-1 bg-gray-900 text-white text-sm rounded whitespace-nowrap pointer-events-none"
+            style={{ 
+              left: `calc(${Math.min(Math.max(percentage, 10), 90)}% - 24px)`,
+              transform: 'translateX(-50%)'
+            }}
           >
             {value}{unit}
             <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-gray-900" />
@@ -146,3 +149,4 @@ export const SliderControl: React.FC<SliderControlProps> = ({
     </div>
   );
 };
+
