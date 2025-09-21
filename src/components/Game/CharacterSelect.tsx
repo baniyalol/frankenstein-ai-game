@@ -6,6 +6,26 @@ interface CharacterSelectProps {
   onSelectCharacter: (character: any) => void;
 }
 
+// Character-specific traits based on their personalities
+const getCharacterTraits = (characterId: string) => {
+  const traits = {
+    sparkles: [
+      { emoji: '🧠', text: 'Super Smart' },
+      { emoji: '💡', text: 'Great Ideas' },
+    ],
+    buddy: [
+      { emoji: '🤝', text: 'Team Player' },
+      { emoji: '📚', text: 'Loves Learning' },
+    ],
+    zoomie: [
+      { emoji: '⚡', text: 'Lightning Fast' },
+      { emoji: '🎯', text: 'High Energy' },
+    ],
+  };
+  
+  return traits[characterId as keyof typeof traits] || [];
+};
+
 export const CharacterSelect: React.FC<CharacterSelectProps> = ({ onSelectCharacter }) => {
   const [selectedCharacter, setSelectedCharacter] = useState<string | null>(null);
   const [showIntro, setShowIntro] = useState(false);
@@ -78,16 +98,14 @@ export const CharacterSelect: React.FC<CharacterSelectProps> = ({ onSelectCharac
                       {character.personality}
                     </p>
                     
-                    {/* Fun Stats */}
+                    {/* Character-Specific Traits */}
                     <div className="space-y-2">
-                      <div className="flex items-center justify-center space-x-2">
-                        <span className="text-2xl">⭐</span>
-                        <span className="text-sm text-gray-600">Fun Level: MAX!</span>
-                      </div>
-                      <div className="flex items-center justify-center space-x-2">
-                        <span className="text-2xl">🎮</span>
-                        <span className="text-sm text-gray-600">Ready to Play!</span>
-                      </div>
+                      {getCharacterTraits(id).map((trait, traitIndex) => (
+                        <div key={traitIndex} className="flex items-center justify-center space-x-2">
+                          <span className="text-2xl">{trait.emoji}</span>
+                          <span className="text-sm text-gray-600">{trait.text}</span>
+                        </div>
+                      ))}
                     </div>
                     
                     {/* Select Button */}
