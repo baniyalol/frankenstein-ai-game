@@ -1,0 +1,50 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Professor Patchwork Robot Mascot -->
+  <defs>
+    <linearGradient id="bodyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2563EB;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="screenGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Body -->
+  <rect x="50" y="80" width="100" height="80" rx="20" fill="url(#bodyGradient)" />
+  
+  <!-- Head -->
+  <rect x="60" y="40" width="80" height="60" rx="15" fill="url(#bodyGradient)" />
+  
+  <!-- Screen/Face -->
+  <rect x="70" y="50" width="60" height="40" rx="5" fill="url(#screenGradient)" />
+  
+  <!-- Eyes -->
+  <circle cx="85" cy="65" r="5" fill="white" />
+  <circle cx="115" cy="65" r="5" fill="white" />
+  <circle cx="85" cy="65" r="3" fill="black" />
+  <circle cx="115" cy="65" r="3" fill="black" />
+  
+  <!-- Smile -->
+  <path d="M 85 75 Q 100 85 115 75" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" />
+  
+  <!-- Arms -->
+  <rect x="30" y="90" width="20" height="50" rx="10" fill="url(#bodyGradient)" />
+  <rect x="150" y="90" width="20" height="50" rx="10" fill="url(#bodyGradient)" />
+  
+  <!-- Antenna -->
+  <line x1="100" y1="40" x2="100" y2="25" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" />
+  <circle cx="100" cy="25" r="6" fill="#F97316" />
+  
+  <!-- Patches (to show "Frankenstein" theme) -->
+  <rect x="75" y="100" width="15" height="15" rx="2" fill="#F97316" opacity="0.7" />
+  <rect x="110" y="120" width="15" height="15" rx="2" fill="#84CC16" opacity="0.7" />
+  <rect x="90" y="140" width="15" height="15" rx="2" fill="#F59E0B" opacity="0.7" />
+  
+  <!-- Bolts -->
+  <circle cx="45" cy="60" r="4" fill="#6B7280" />
+  <rect x="40" y="58" width="10" height="4" fill="#6B7280" />
+  <circle cx="155" cy="60" r="4" fill="#6B7280" />
+  <rect x="150" y="58" width="10" height="4" fill="#6B7280" />
+</svg>

@@ -1,0 +1,174 @@
+{
+  "missions": [
+    {
+      "id": "cat-classifier",
+      "name": "Cat Breed Classifier",
+      "type": "classification",
+      "difficulty": "easy",
+      "description": "Help the bot identify different cat breeds from images",
+      "requiredFeatures": ["color", "context"],
+      "testCases": [
+        {
+          "id": "tc1",
+          "input": { "image": "persian-white.jpg", "text": "Fluffy white cat with flat face" },
+          "expectedOutput": "Persian Cat",
+          "alternatives": ["Ragdoll", "British Shorthair", "Maine Coon"]
+        },
+        {
+          "id": "tc2",
+          "input": { "image": "siamese-dark.jpg", "text": "Slender cat with dark points" },
+          "expectedOutput": "Siamese Cat",
+          "alternatives": ["Russian Blue", "Burmese", "Oriental Shorthair"]
+        },
+        {
+          "id": "tc3",
+          "input": { "image": "tabby-orange.jpg", "text": "Orange striped cat" },
+          "expectedOutput": "Tabby Cat",
+          "alternatives": ["Bengal", "Abyssinian", "Egyptian Mau"]
+        },
+        {
+          "id": "tc4",
+          "input": { "image": "black-cat.jpg", "text": "Solid black cat with yellow eyes" },
+          "expectedOutput": "Domestic Shorthair",
+          "alternatives": ["Bombay", "British Shorthair", "American Shorthair"]
+        }
+      ]
+    },
+    {
+      "id": "school-helper",
+      "name": "School Subject Helper",
+      "type": "dialog",
+      "difficulty": "medium",
+      "description": "Bot assists with homework questions across different subjects",
+      "requiredFeatures": ["context"],
+      "testCases": [
+        {
+          "id": "tc1",
+          "input": { "text": "What is the capital of France?" },
+          "expectedOutput": "Paris",
+          "alternatives": ["London", "Berlin", "Madrid"]
+        },
+        {
+          "id": "tc2",
+          "input": { "text": "What is 15 × 7?" },
+          "expectedOutput": "105",
+          "alternatives": ["95", "115", "75"]
+        },
+        {
+          "id": "tc3",
+          "input": { "text": "What gas do plants produce during photosynthesis?" },
+          "expectedOutput": "Oxygen",
+          "alternatives": ["Carbon Dioxide", "Nitrogen", "Hydrogen"]
+        },
+        {
+          "id": "tc4",
+          "input": { "text": "Who wrote Romeo and Juliet?" },
+          "expectedOutput": "William Shakespeare",
+          "alternatives": ["Charles Dickens", "Jane Austen", "Mark Twain"]
+        }
+      ]
+    },
+    {
+      "id": "book-recommender",
+      "name": "Book Recommendation Engine",
+      "type": "recommendation",
+      "difficulty": "hard",
+      "description": "Recommend books based on student preferences",
+      "requiredFeatures": ["age", "context"],
+      "testCases": [
+        {
+          "id": "tc1",
+          "input": { "text": "13-year-old who loves fantasy adventures" },
+          "expectedOutput": "Harry Potter Series",
+          "alternatives": ["Percy Jackson", "The Hobbit", "Eragon"]
+        },
+        {
+          "id": "tc2",
+          "input": { "text": "15-year-old interested in science fiction" },
+          "expectedOutput": "The Hunger Games",
+          "alternatives": ["Divergent", "Ender's Game", "Ready Player One"]
+        },
+        {
+          "id": "tc3",
+          "input": { "text": "14-year-old who enjoys mysteries" },
+          "expectedOutput": "Sherlock Holmes",
+          "alternatives": ["Nancy Drew", "Alex Rider", "The Westing Game"]
+        },
+        {
+          "id": "tc4",
+          "input": { "text": "16-year-old looking for romance novels" },
+          "expectedOutput": "The Fault in Our Stars",
+          "alternatives": ["Eleanor & Park", "To All the Boys", "Simon vs. the Homo Sapiens Agenda"]
+        }
+      ]
+    },
+    {
+      "id": "weather-predictor",
+      "name": "Weather Pattern Analyzer",
+      "type": "classification",
+      "difficulty": "medium",
+      "description": "Predict weather conditions from environmental data",
+      "requiredFeatures": ["context", "background"],
+      "testCases": [
+        {
+          "id": "tc1",
+          "input": { "text": "Dark clouds, dropping pressure, humid air" },
+          "expectedOutput": "Rain",
+          "alternatives": ["Sunny", "Snow", "Windy"]
+        },
+        {
+          "id": "tc2",
+          "input": { "text": "Clear sky, high pressure, low humidity" },
+          "expectedOutput": "Sunny",
+          "alternatives": ["Cloudy", "Rainy", "Foggy"]
+        },
+        {
+          "id": "tc3",
+          "input": { "text": "Low temperature, precipitation, below freezing" },
+          "expectedOutput": "Snow",
+          "alternatives": ["Rain", "Hail", "Sleet"]
+        },
+        {
+          "id": "tc4",
+          "input": { "text": "Low visibility, high humidity, calm winds" },
+          "expectedOutput": "Foggy",
+          "alternatives": ["Clear", "Rainy", "Windy"]
+        }
+      ]
+    },
+    {
+      "id": "emotion-detector",
+      "name": "Emoji Emotion Detector",
+      "type": "classification",
+      "difficulty": "easy",
+      "description": "Identify emotions from emoji combinations",
+      "requiredFeatures": ["context"],
+      "testCases": [
+        {
+          "id": "tc1",
+          "input": { "text": "😊🎉🎈" },
+          "expectedOutput": "Happy/Celebrating",
+          "alternatives": ["Sad", "Angry", "Confused"]
+        },
+        {
+          "id": "tc2",
+          "input": { "text": "😢💔😭" },
+          "expectedOutput": "Sad/Heartbroken",
+          "alternatives": ["Happy", "Excited", "Calm"]
+        },
+        {
+          "id": "tc3",
+          "input": { "text": "😡🔥💢" },
+          "expectedOutput": "Angry/Frustrated",
+          "alternatives": ["Peaceful", "Joyful", "Sleepy"]
+        },
+        {
+          "id": "tc4",
+          "input": { "text": "😴🛏️💤" },
+          "expectedOutput": "Tired/Sleepy",
+          "alternatives": ["Energetic", "Alert", "Excited"]
+        }
+      ]
+    }
+  ]
+}
